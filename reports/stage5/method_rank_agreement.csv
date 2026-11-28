@@ -1,0 +1,5 @@
+,anova_F,mutual_info,xgb_gain,shap_mean_abs
+anova_F,1.0,0.65,0.39,0.291
+mutual_info,0.65,1.0,0.299,0.613
+xgb_gain,0.39,0.299,1.0,0.521
+shap_mean_abs,0.291,0.613,0.521,1.0

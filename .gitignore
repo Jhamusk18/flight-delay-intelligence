@@ -6,3 +6,5 @@ data/processed/
 *.zip
 __pycache__/
 .ipynb_checkpoints/
+artifacts/
+reports/*_run.log

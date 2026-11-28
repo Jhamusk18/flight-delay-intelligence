@@ -1,0 +1,45 @@
+{
+  "flights_total": 13573823,
+  "flights_completed": 13272341,
+  "cancel_rate": 0.0198,
+  "divert_rate": 0.0024,
+  "delay15_rate": 0.2082,
+  "mean_arr_delay_all": 6.83,
+  "median_arr_delay_all": -6.0,
+  "mean_arr_delay_if_delayed": 68.14,
+  "median_arr_delay_if_delayed": 40.0,
+  "delay_rate_dep_05_08": 0.1188,
+  "delay_rate_dep_17_20": 0.2856,
+  "cause_minutes_share": {
+    "Carrier": 0.3806999921798706,
+    "Late-arriving aircraft": 0.388700008392334,
+    "NAS (air traffic system)": 0.1746000051498413,
+    "Weather": 0.05389999970793724,
+    "Security": 0.002099999925121665
+  },
+  "cancellation_code_share": {
+    "B": 0.5234,
+    "A": 0.3608,
+    "C": 0.1112,
+    "D": 0.0046
+  },
+  "best_month": "2023-11",
+  "worst_month": "2023-07",
+  "best_month_rate": 0.1357,
+  "worst_month_rate": 0.2856,
+  "dow_rates": {
+    "Mon": 0.20659999549388885,
+    "Tue": 0.1754000037908554,
+    "Wed": 0.1875,
+    "Thu": 0.21739999949932098,
+    "Fri": 0.23420000076293945,
+    "Sat": 0.20649999380111694,
+    "Sun": 0.22679999470710754
+  },
+  "carrier_rate_range": [
+    0.152,
+    0.3189
+  ],
+  "best_carrier": "Endeavor",
+  "worst_carrier": "JetBlue"
+}

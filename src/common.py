@@ -1,0 +1,74 @@
+"""Shared paths, feature lists, data loading and metric helpers for Stages 5-11."""
+from __future__ import annotations
+
+import json
+import sys
+import time
+from contextlib import contextmanager
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from features import FEATURES  # noqa: E402
+
+FEAT_DIR = ROOT / "data" / "processed" / "features"
+MODEL_DIR = ROOT / "data" / "processed" / "model"
+ARTIFACTS = ROOT / "artifacts"            # trained models (gitignored)
+REPORTS = ROOT / "reports"
+FIG = REPORTS / "figures"
+SEED = 42
+
+ALL_FEATURES = [f.name for f in FEATURES]
+GROUP_OF = {f.name: f.group for f in FEATURES}
+HIST_FEATURES = [f.name for f in FEATURES if f.basis.startswith("outcomes known")]
+WEATHER_FEATURES = [f.name for f in FEATURES if f.group == "Weather"]
+SCHEDULE_FEATURES = [f.name for f in FEATURES if f.basis.startswith("timetable")]
+CALENDAR_FEATURES = [f.name for f in FEATURES if f.basis == "deterministic from schedule"]
+CAUSES = ["post_CarrierDelay", "post_WeatherDelay", "post_NASDelay", "post_SecurityDelay", "post_LateAircraftDelay"]
+META = ["FlightDate", "Reporting_Airline", "Origin", "Dest", "sched_dep_utc", "split", "status",
+        "y_delay15", "y_arr_delay", "extreme_delay_flag"] + CAUSES
+
+
+def load_split(name: str) -> pd.DataFrame:
+    return pd.read_parquet(MODEL_DIR / f"{name}.parquet")
+
+
+def save_json(obj, path: Path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
+
+
+@contextmanager
+def timer(store: dict, key: str):
+    t = time.perf_counter()
+    yield
+    store[key] = round(time.perf_counter() - t, 2)
+
+
+def clf_metrics(y, p, threshold: float) -> dict:
+    from sklearn.metrics import (average_precision_score, confusion_matrix, f1_score, precision_score,
+                                 recall_score, roc_auc_score)
+    yhat = (p >= threshold).astype(int)
+    tn, fp, fn, tp = confusion_matrix(y, yhat, labels=[0, 1]).ravel()
+    return {"pr_auc": round(average_precision_score(y, p), 4), "roc_auc": round(roc_auc_score(y, p), 4),
+            "precision": round(precision_score(y, yhat, zero_division=0), 4),
+            "recall": round(recall_score(y, yhat), 4), "f1": round(f1_score(y, yhat), 4),
+            "threshold": round(float(threshold), 4), "positive_rate": round(float(np.mean(y)), 4),
+            "confusion": {"tn": int(tn), "fp": int(fp), "fn": int(fn), "tp": int(tp)}}
+
+
+def best_f1_threshold(y, p) -> float:
+    """Threshold maximising F1 — chosen on VALIDATION only, then frozen for test."""
+    from sklearn.metrics import precision_recall_curve
+    pr, rc, th = precision_recall_curve(y, p)
+    f1 = 2 * pr * rc / np.clip(pr + rc, 1e-12, None)
+    return float(th[np.nanargmax(f1[:-1])])
+
+
+def reg_metrics(y, yhat) -> dict:
+    from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+    return {"mae": round(mean_absolute_error(y, yhat), 3), "rmse": round(float(np.sqrt(mean_squared_error(y, yhat))), 3),
+            "r2": round(r2_score(y, yhat), 4), "n": int(len(y))}
