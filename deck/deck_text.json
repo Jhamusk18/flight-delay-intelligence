@@ -1,0 +1,421 @@
+{
+  "objectives": [
+    "Predict, 2 hours before departure, whether a flight will arrive 15+ minutes late.",
+    "Estimate how long a delay will last, and test honestly whether that is predictable.",
+    "Separate potentially controllable delay from external delay with a custom score (OAS).",
+    "Identify operational, weather and timing drivers and turn them into recommendations."
+  ],
+  "methodology": [
+    {
+      "head": "Data processing",
+      "items": [
+        "13.57 M individual flights (BTS) joined to hourly NOAA weather at origin and destination.",
+        "Weather and history are taken as of 2 h before departure, so no future information leaks in.",
+        "10 impossible records removed by rule; extreme delays kept (they are what we predict).",
+        "Chronological split: train Feb 2022\u2013Jun 2023, validate Jul\u2013Sep 2023, test Oct\u2013Dec 2023."
+      ]
+    },
+    {
+      "head": "Modelling framework",
+      "items": [
+        "Classifier benchmark: heuristic, Logistic Regression, Random Forest, XGBoost; DBSCAN regimes tested.",
+        "Regression for delay length; SHAP for explanations; OAS from BTS cause codes."
+      ]
+    },
+    {
+      "head": "Feature set",
+      "items": [
+        "90 leakage-safe features: calendar, airline/airport/route history, congestion, weather.",
+        "Verified by perturbation tests; 3 aircraft-rotation features removed after an audit."
+      ]
+    }
+  ],
+  "changes": [
+    [
+      "Data",
+      "179,338 aggregated carrier\u2013airport\u2013month rows; 'delay rate' ~95%",
+      "13.57 M flights + hourly weather; delay rate 20.8%",
+      "The question is about flights. Aggregated rows almost always contain at least one delay."
+    ],
+    [
+      "Metric",
+      "Accuracy 95%, recall 99.8%, ROC-AUC 0.66; under 1% of on-time flights recognised",
+      "PR-AUC 0.29 vs 0.15 random, on an untouched later quarter",
+      "Predicting 'on time' for every test flight already scores 85% accuracy."
+    ],
+    [
+      "Imbalance",
+      "SMOTE oversampling",
+      "Threshold tuned on validation; class weights compared",
+      "Balanced weights gave no gain (PR-AUC 0.276 vs 0.277); SMOTE distorts probabilities."
+    ],
+    [
+      "Anomalies",
+      "Isolation Forest removed 5% of rows",
+      "10 physically impossible rows removed by explicit rules",
+      "Long delays are real events and the target, not noise."
+    ],
+    [
+      "Leakage",
+      "Expanding stats and controllable ratio, timing unclear",
+      "Only outcomes known before the prediction day; tested",
+      "Tail-rotation features failed the audit: 0.37 PR-AUC with them is an upper bound, not a result."
+    ],
+    [
+      "Explainability",
+      "SHAP chart labelled 'Feature 0\u20139'",
+      "Named features, groups, individual flight explanations",
+      "Insights must be traceable to a real variable."
+    ]
+  ],
+  "eda_when": [
+    [
+      {
+        "text": "Delay rate ranged from 13.6% (2023-11) to 28.6% (2023-07); "
+      },
+      {
+        "text": "summer and December peaks.",
+        "bold": true
+      }
+    ],
+    [
+      {
+        "text": "Risk builds through the day: 11.9% for 05:00\u201308:59 departures vs "
+      },
+      {
+        "text": "28.6% for 17:00\u201320:59.",
+        "bold": true
+      }
+    ],
+    [
+      {
+        "text": "Consistent with knock-on delay: "
+      },
+      {
+        "text": "late-arriving aircraft cause 38.9% of delay minutes.",
+        "bold": true
+      }
+    ],
+    [
+      {
+        "text": "Delays are long-tailed: median 40 min, mean 68 min when late."
+      }
+    ],
+    [
+      {
+        "text": "The test quarter (Oct\u2013Dec 2023) was unusually punctual: 15.0% delayed."
+      }
+    ]
+  ],
+  "eda_who": [
+    [
+      {
+        "text": "Carrier delay rates span 15.2% (Endeavor) to "
+      },
+      {
+        "text": "31.9% (JetBlue).",
+        "bold": true
+      }
+    ],
+    [
+      {
+        "text": "Carrier (38.1%) and late-arriving aircraft (38.9%) account for "
+      },
+      {
+        "text": "77% of delay minutes.",
+        "bold": true
+      }
+    ],
+    [
+      {
+        "text": "NAS 17.5%, extreme weather 5.4%, security 0.2%. Weather also hides inside NAS and late-aircraft minutes."
+      }
+    ]
+  ],
+  "weather_notes": [
+    "Freezing precipitation, thunder or snow at the origin: 2.4\u20132.9x the 21% baseline.",
+    "Associations, not causal effects; conditions overlap."
+  ],
+  "regimes_rows": [
+    [
+      "Normal operations",
+      "83.1%",
+      "20%",
+      "6 min"
+    ],
+    [
+      "Mild destination weather",
+      "4.0%",
+      "24%",
+      "10 min"
+    ],
+    [
+      "Mild origin weather",
+      "4.1%",
+      "25%",
+      "10 min"
+    ],
+    [
+      "Severe destination weather",
+      "2.2%",
+      "26%",
+      "13 min"
+    ],
+    [
+      "Severe origin weather",
+      "2.1%",
+      "32%",
+      "18 min"
+    ],
+    [
+      "DBSCAN noise: compound disruption",
+      "4.4%",
+      "43%",
+      "32 min"
+    ]
+  ],
+  "regimes_notes": [
+    "Weak structure (silhouette 0.18); regimes mostly follow weather severity.",
+    "Noise points isolate compound-disruption days with 43% delayed.",
+    "Regime labels did not improve the model (val PR-AUC 0.450 vs 0.453)."
+  ],
+  "shap_rows": [
+    [
+      "route_delay_rate_30d",
+      "7.9%",
+      "Routes that were delay-prone over the last 30 days stay delay-prone; higher rate, higher risk."
+    ],
+    [
+      "dep_hour_sin",
+      "7.7%",
+      "Time of day (cyclical): evening departures push risk up, early-morning departures pull it down."
+    ],
+    [
+      "carrier_delay_rate_7d",
+      "4.8%",
+      "An airline's delay rate over the past week carries forward: recent operational stress persists."
+    ],
+    [
+      "arr_hour",
+      "4.7%",
+      "Later scheduled arrivals are exposed to more of the day's accumulated delay."
+    ],
+    [
+      "dep_hour",
+      "3.8%",
+      "Same time-of-day effect; shares credit with the cyclical encoding."
+    ],
+    [
+      "carrier_sched_flights_day",
+      "3.2%",
+      "Heavier network days for the airline raise risk (weaker, non-linear effect)."
+    ],
+    [
+      "days_to_holiday",
+      "2.6%",
+      "Proximity to a federal holiday shifts risk; the pattern is not monotonic."
+    ],
+    [
+      "dest_sched_arrs_hour",
+      "2.6%",
+      "More arrivals scheduled into the destination in the same hour, higher risk (congestion)."
+    ],
+    [
+      "day_of_month",
+      "2.2%",
+      "Within-month calendar pattern; weak and not directly actionable."
+    ],
+    [
+      "route_mean_delay_30d",
+      "2.2%",
+      "Recent average delay on the route; overlaps with the route delay rate."
+    ]
+  ],
+  "shap_interp": [
+    "By group: temporal 28%, weather 27% (spread over 48 features), airport 15%, airline 14%, route 13%.",
+    "Highest-risk test flight: UA DEN-SBP on 2023-10-28, 90% risk driven by origin weather (severity 6); it arrived 134 min late."
+  ],
+  "perf_clf": [
+    "PR-AUC 0.292 vs 0.150 random; ROC-AUC 0.687",
+    "Recall 39%, precision 30% on 1.72 M test flights"
+  ],
+  "perf_reg": [
+    "If delayed: best R\u00b2 0.02; best MAE 39.1 min = no gain over a constant (39.1)",
+    "Delay length is not predictable 2 h ahead with these data"
+  ],
+  "perf_oas": [
+    "58% of delay minutes potentially airline-controllable",
+    "Airline rankings stable across weightings (Spearman \u2265 0.86)"
+  ],
+  "oas_def": [
+    "OAS = weighted share of BTS delay minutes: carrier 1.0, late aircraft 0.5, NAS / weather / security 0.",
+    "Project-specific, descriptive metric, not an industry standard; post-flight data only, never a model input.",
+    "Sensitivity tested with strict (late aircraft 0) and broad (late aircraft 1, NAS 0.25) weights."
+  ],
+  "oas_findings": [
+    "Most controllable minutes per 100 flights: JetBlue (1,580), Frontier (1,314), Mesa (1,125).",
+    "Airports: SJU, HPN, PBI, JFK, FLL lead (\u2265 20k departures).",
+    "Delays the model did not see coming are the controllable ones: OAS 0.78 in the lowest-risk tenth vs 0.52 in the highest."
+  ],
+  "recommendations": [
+    [
+      "Late-day propagation",
+      "Protect turn buffers and spare aircraft in the 17:00\u201321:00 bank; delay risk rises from 12% early morning to 29%.",
+      "Late-arriving aircraft = 39% of delay minutes; time of day is a top SHAP driver."
+    ],
+    [
+      "Carrier-controllable delay",
+      "Target process fixes (maintenance readiness, crew, ground handling) at JetBlue, Frontier, Mesa; track OAS monthly.",
+      "These delays are the least predictable (OAS 0.78 in low-risk tenth), so forecasting will not catch them."
+    ],
+    [
+      "Airports and routes",
+      "Prioritise ground-ops reviews at SJU, HPN, PBI, JFK; Florida, New York and Puerto Rico routes have the highest delay rates.",
+      "Highest controllable minutes per 100 departures among airports with \u2265 20k departures."
+    ],
+    [
+      "Weather staging",
+      "When origin thunder, snow or freezing precipitation is observed 2 h out, pre-stage reserve crew and notify passengers.",
+      "Delay rates of 51%\u201360% under these conditions; weather is 27% of model attribution."
+    ],
+    [
+      "Model operations",
+      "Use the risk score to rank and alert, recalibrate monthly, and do not promise delay durations.",
+      "Test quarter over-predicted by 2\u20133 points; delay-length R\u00b2 \u2264 0.02."
+    ],
+    [
+      "Data",
+      "Obtain planned aircraft assignments to make rotation features usable.",
+      "Upper bound with tail features: PR-AUC 0.37 vs 0.29 today."
+    ]
+  ],
+  "clf_rows": [
+    [
+      "Random (positive rate)",
+      "0.149",
+      "0.499",
+      "0.150",
+      "1.000",
+      "0.261"
+    ],
+    [
+      "Route delay-rate heuristic",
+      "0.195",
+      "0.585",
+      "0.214",
+      "0.228",
+      "0.221"
+    ],
+    [
+      "Logistic Regression",
+      "0.277",
+      "0.671",
+      "0.279",
+      "0.404",
+      "0.330"
+    ],
+    [
+      "Logistic Regression (balanced)",
+      "0.276",
+      "0.671",
+      "0.280",
+      "0.396",
+      "0.328"
+    ],
+    [
+      "Random Forest",
+      "0.281",
+      "0.678",
+      "0.311",
+      "0.308",
+      "0.310"
+    ],
+    [
+      "XGBoost (selected)",
+      "0.292",
+      "0.687",
+      "0.296",
+      "0.391",
+      "0.337"
+    ]
+  ],
+  "reg_rows": [
+    [
+      "Constant (train median)",
+      "39.1",
+      "98.4",
+      "-0.055"
+    ],
+    [
+      "Linear Regression",
+      "47.8",
+      "94.7",
+      "0.022"
+    ],
+    [
+      "Random Forest",
+      "48.6",
+      "94.9",
+      "0.018"
+    ],
+    [
+      "XGBoost (minutes)",
+      "49.5",
+      "95.6",
+      "0.005"
+    ],
+    [
+      "XGBoost (log minutes)",
+      "39.1",
+      "97.0",
+      "-0.026"
+    ]
+  ],
+  "appendix_notes": [
+    "Threshold 0.26, chosen on validation (max F1) and frozen for test.",
+    "Of 1,724,919 test flights, the model flags 341,171; 30% of them were delayed.",
+    "Learning curve still rising (val PR-AUC 0.442 at 75k rows to 0.459 at 1.2 M): more data helps slightly.",
+    "Feature selection (ANOVA, MI, SFS, SHAP) did not beat using all features."
+  ],
+  "ablation_labels": {
+    "A_calendar_flight_only": "Calendar + flight",
+    "B_+history": "+ history",
+    "C_+history+congestion": "+ congestion",
+    "D_+weather_(final_90)": "+ weather (final, 90)",
+    "E_+tail_rotation_(93,_upper_bound,_not_leakage_safe)": "+ tail rotation (upper bound)"
+  },
+  "drift_rows": [
+    [
+      "val (Jul-Sep)",
+      "23.1%",
+      "24.5%",
+      "0.459"
+    ],
+    [
+      "2023-10",
+      "15.6%",
+      "17.8%",
+      "0.301"
+    ],
+    [
+      "2023-11",
+      "13.6%",
+      "16.1%",
+      "0.273"
+    ],
+    [
+      "2023-12",
+      "15.7%",
+      "18.8%",
+      "0.299"
+    ]
+  ],
+  "limitations": [
+    "Temporal drift: the test quarter had a lower delay rate; the model over-predicted by 2\u20133 points and recall fell.",
+    "Tail-number features leak post-flight aircraft swaps; excluded, reported only as an upper bound.",
+    "Delay length is essentially unpredictable from pre-flight data (best R\u00b2 0.022).",
+    "SHAP shows what the model uses, not causes; correlated features share credit.",
+    "BTS cause codes are carrier-reported; OAS weights are assumptions, so rankings were stress-tested.",
+    "Training used a 1.2 M-flight sample for compute reasons; evaluation used all 1.72 M test flights."
+  ]
+}

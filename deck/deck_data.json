@@ -422,8 +422,8 @@
       "rmse": 98.389,
       "r2": -0.0548,
       "n": 258383,
-      "fit_s": NaN,
-      "train_rows": NaN
+      "fit_s": null,
+      "train_rows": null
     },
     "conditional_if_delayed|baseline_train_mean": {
       "task": "conditional_if_delayed",
@@ -432,8 +432,8 @@
       "rmse": 96.008,
       "r2": -0.0043,
       "n": 258383,
-      "fit_s": NaN,
-      "train_rows": NaN
+      "fit_s": null,
+      "train_rows": null
     },
     "conditional_if_delayed|linear_regression": {
       "task": "conditional_if_delayed",
@@ -482,8 +482,8 @@
       "rmse": 46.698,
       "r2": -0.0124,
       "n": 1724919,
-      "fit_s": NaN,
-      "train_rows": NaN
+      "fit_s": null,
+      "train_rows": null
     },
     "all_completed_flights|baseline_train_mean": {
       "task": "all_completed_flights",
@@ -492,8 +492,8 @@
       "rmse": 47.005,
       "r2": -0.0257,
       "n": 1724919,
-      "fit_s": NaN,
-      "train_rows": NaN
+      "fit_s": null,
+      "train_rows": null
     },
     "all_completed_flights|linear_regression": {
       "task": "all_completed_flights",

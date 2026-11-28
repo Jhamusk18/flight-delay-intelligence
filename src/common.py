@@ -49,9 +49,22 @@ def load_split(name: str) -> pd.DataFrame:
     return pd.read_parquet(MODEL_DIR / f"{name}.parquet")
 
 
+def _clean(o):
+    """Recursively convert numpy scalars and NaN/inf so the file is strict, portable JSON."""
+    if isinstance(o, dict):
+        return {str(k): _clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_clean(v) for v in o]
+    if hasattr(o, "item") and not isinstance(o, (str, bytes)):
+        o = o.item()
+    if isinstance(o, float) and not np.isfinite(o):
+        return None
+    return o
+
+
 def save_json(obj, path: Path):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
+    path.write_text(json.dumps(_clean(obj), indent=2, allow_nan=False, default=str))
 
 
 @contextmanager

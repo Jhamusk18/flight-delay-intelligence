@@ -57,11 +57,9 @@ function body(slide, runs, box) {
                         paraSpaceAfter: 6, isTextBox: true, ...box });
 }
 function bullets(items, size = 14) {
-  return items.map((t, i) => {
-    const parts = Array.isArray(t) ? t : [{ text: t }];
-    return parts.map((p, j) => ({ text: p.text, options: { bullet: j === 0, bold: !!p.bold, fontSize: size, color: HEX.char,
-      breakLine: j === parts.length - 1 && i < items.length - 1, indentLevel: 0 } }));
-  }).flat();
+  // One run per bullet: pptxgenjs starts a new paragraph at every run that carries paragraph options.
+  return items.map((t, i) => ({ text: Array.isArray(t) ? t.map((p) => p.text).join("") : t,
+    options: { bullet: true, fontSize: size, color: HEX.char, breakLine: i < items.length - 1 } }));
 }
 function sub(slide, text, x, y, w) {
   slide.addText(text, { x, y, w, h: 0.4, fontFace: "Cambria", fontSize: 18, bold: true, color: HEX.char, margin: 0,
@@ -86,8 +84,10 @@ function table(slide, rows, opt) {
     fontFace: "Cambria", fontSize: opt.headSize || 13 } }));
   const bodyRows = rows.slice(1).map((r) => r.map((t, j) => ({ text: String(t), options: {
     fill: { color: HEX.body }, color: HEX.char, fontSize: opt.fontSize || 12, bold: !!(opt.boldFirst && j === 0) } })));
+  const box = { ...opt.box };
+  if (opt.fillH) box.rowH = [opt.headH || 0.45, ...Array(rows.length - 1).fill((opt.fillH - (opt.headH || 0.45)) / (rows.length - 1))];
   slide.addTable([head, ...bodyRows], { border: { type: "solid", pt: 1.5, color: "FFFFFF" }, valign: "middle",
-    margin: [4, 7, 4, 7], fontFace: "Calibri", ...opt.box });
+    margin: [4, 8, 4, 8], fontFace: "Calibri", ...box });
 }
 
 const k = D.kpis, eda = D.eda, cls = D.classification, x = cls.xgboost;
@@ -125,7 +125,7 @@ body(s, meth, { x: 6.0, y: 1.85, w: 6.8, h: 5.0, paraSpaceAfter: 3 });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Introduction" });
 title(s, "What Changed From the First Version");
 table(s, [["", "First version", "Revised version", "Why it matters"], ...TEXT.changes],
-      { box: { x: 0.6, y: 1.45, w: 12.1, colW: [1.55, 3.2, 3.45, 3.9] }, fontSize: 11.5, headSize: 13, boldFirst: true });
+      { box: { x: 0.6, y: 1.5, w: 12.1, colW: [1.6, 3.3, 3.4, 3.8] }, fontSize: 13, headSize: 14, boldFirst: true, fillH: 5.3 });
 
 // ================= 4. EDA — when
 pres.addSection({ title: "Exploratory analysis" });
@@ -184,7 +184,7 @@ s.addText("Root Cause\nAnalysis", { x: 0.6, y: 2.4, w: 3.3, h: 2.2, fontFace: "C
 s.addText("Top-10 features of the delay-risk model by mean |SHAP|, 20,000 test flights", { x: 0.6, y: 4.65, w: 3.2, h: 0.9,
   fontSize: 12, color: HEX.grey, margin: 0, isTextBox: true });
 table(s, [["Feature", "Share", "SHAP insight"], ...TEXT.shap_rows],
-      { box: { x: 4.1, y: 0.55, w: 8.75, colW: [2.45, 0.75, 5.55] }, fontSize: 10.5, headSize: 12, boldFirst: true });
+      { box: { x: 4.1, y: 0.5, w: 8.75, colW: [2.55, 0.8, 5.4] }, fontSize: 12.5, headSize: 13, boldFirst: true, fillH: 6.3 });
 
 // ================= 8. SHAP visual + performance
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Models and drivers" });
@@ -226,7 +226,7 @@ pres.addSection({ title: "Actions" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Actions" });
 title(s, "Recommendations");
 table(s, [["Focus area", "Recommendation", "Evidence"], ...TEXT.recommendations],
-      { box: { x: 0.6, y: 1.45, w: 12.1, colW: [2.0, 6.0, 4.1] }, fontSize: 11.5, headSize: 13, boldFirst: true });
+      { box: { x: 0.6, y: 1.5, w: 12.1, colW: [2.1, 5.8, 4.2] }, fontSize: 13, headSize: 14, boldFirst: true, fillH: 5.3 });
 
 // ================= 11. Appendix — models
 pres.addSection({ title: "Appendix" });
@@ -249,7 +249,7 @@ title(s, "Appendix: Validation, Drift and Limitations");
 card(s, 0.6, 1.45, 6.0, 3.3);
 const ab = D.ablation;
 s.addChart(pres.charts.BAR, [{ name: "Test PR-AUC", labels: ab.map((r) => TEXT.ablation_labels[r.feature_set] || r.feature_set), values: ab.map((r) => r.test_pr_auc) }],
-  { x: 0.7, y: 1.5, w: 5.8, h: 3.2, barDir: "bar", barGapWidthPct: 35, ...chartBase({ title: "Test PR-AUC by feature set (random = " + x.test_positive_rate.toFixed(3) + ")",
+  { x: 0.7, y: 1.5, w: 5.8, h: 3.2, barDir: "bar", barGapWidthPct: 35, ...chartBase({ title: "Test PR-AUC by feature set (positive rate = " + x.test_positive_rate.toFixed(3) + ")",
     chartColors: [HEX.brown], showValue: true, dataLabelFormatCode: "0.000", dataLabelPosition: "outEnd", valAxisMinVal: 0 }) });
 table(s, [["Period", "Actual rate", "Mean predicted", "PR-AUC"], ...TEXT.drift_rows],
       { box: { x: 0.6, y: 4.95, w: 6.0, colW: [1.8, 1.4, 1.5, 1.3] }, fontSize: 11, headSize: 11.5, boldFirst: true });
