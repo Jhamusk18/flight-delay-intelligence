@@ -1,0 +1,259 @@
+{
+  "definition_weights": {
+    "CarrierDelay": 1.0,
+    "LateAircraftDelay": 0.5,
+    "NASDelay": 0.0,
+    "WeatherDelay": 0.0,
+    "SecurityDelay": 0.0
+  },
+  "delayed_flights": 2762873,
+  "delayed_flights_dropped_missing_causes": 1,
+  "delayed_flights_zero_cause_minutes": 1,
+  "overall_oas_minutes_weighted": 0.5751,
+  "flight_oas_mean": 0.535,
+  "flight_oas_quantiles": {
+    "0.1": 0.0,
+    "0.25": 0.288,
+    "0.5": 0.508,
+    "0.75": 0.879,
+    "0.9": 1.0
+  },
+  "share_flights_oas_ge_0_5": 0.6395,
+  "share_flights_oas_eq_0": 0.1841,
+  "ranking_sensitivity": {
+    "Reporting_Airline_strict_oas_spearman": 0.9044,
+    "Reporting_Airline_strict_controllable_min_per_100_flights_spearman": 0.9706,
+    "Reporting_Airline_broad_oas_spearman": 0.8652,
+    "Reporting_Airline_broad_controllable_min_per_100_flights_spearman": 0.9608,
+    "Origin_strict_oas_spearman": 0.8174,
+    "Origin_strict_controllable_min_per_100_flights_spearman": 0.8775,
+    "Origin_broad_oas_spearman": 0.6355,
+    "Origin_broad_controllable_min_per_100_flights_spearman": 0.9639
+  },
+  "carriers_by_opportunity": [
+    {
+      "Reporting_Airline": "B6",
+      "name": "JetBlue",
+      "flights": 529777,
+      "delay15_rate": 0.3188999891281128,
+      "oas": 0.6123,
+      "controllable_min_per_100_flights": 1579.7663
+    },
+    {
+      "Reporting_Airline": "F9",
+      "name": "Frontier",
+      "flights": 324204,
+      "delay15_rate": 0.31619998812675476,
+      "oas": 0.552,
+      "controllable_min_per_100_flights": 1313.647
+    },
+    {
+      "Reporting_Airline": "YV",
+      "name": "Mesa",
+      "flights": 110665,
+      "delay15_rate": 0.19689999520778656,
+      "oas": 0.6288,
+      "controllable_min_per_100_flights": 1125.2067
+    },
+    {
+      "Reporting_Airline": "G4",
+      "name": "Allegiant",
+      "flights": 226891,
+      "delay15_rate": 0.29980000853538513,
+      "oas": 0.5033,
+      "controllable_min_per_100_flights": 1109.5709
+    },
+    {
+      "Reporting_Airline": "AA",
+      "name": "American",
+      "flights": 1773995,
+      "delay15_rate": 0.2281000018119812,
+      "oas": 0.59,
+      "controllable_min_per_100_flights": 1090.3942
+    },
+    {
+      "Reporting_Airline": "OO",
+      "name": "SkyWest",
+      "flights": 1380043,
+      "delay15_rate": 0.16449999809265137,
+      "oas": 0.6872,
+      "controllable_min_per_100_flights": 899.9697
+    },
+    {
+      "Reporting_Airline": "NK",
+      "name": "Spirit",
+      "flights": 483870,
+      "delay15_rate": 0.2705000042915344,
+      "oas": 0.4341,
+      "controllable_min_per_100_flights": 817.179
+    },
+    {
+      "Reporting_Airline": "HA",
+      "name": "Hawaiian",
+      "flights": 152944,
+      "delay15_rate": 0.23600000143051147,
+      "oas": 0.7258,
+      "controllable_min_per_100_flights": 800.0647
+    },
+    {
+      "Reporting_Airline": "UA",
+      "name": "United",
+      "flights": 1333021,
+      "delay15_rate": 0.19979999959468842,
+      "oas": 0.5475,
+      "controllable_min_per_100_flights": 777.9044
+    },
+    {
+      "Reporting_Airline": "DL",
+      "name": "Delta",
+      "flights": 1850123,
+      "delay15_rate": 0.16179999709129333,
+      "oas": 0.6459,
+      "controllable_min_per_100_flights": 735.963
+    },
+    {
+      "Reporting_Airline": "OH",
+      "name": "PSA",
+      "flights": 398330,
+      "delay15_rate": 0.18029999732971191,
+      "oas": 0.5309,
+      "controllable_min_per_100_flights": 703.4343
+    },
+    {
+      "Reporting_Airline": "WN",
+      "name": "Southwest",
+      "flights": 2683103,
+      "delay15_rate": 0.22930000722408295,
+      "oas": 0.5698,
+      "controllable_min_per_100_flights": 660.6757
+    },
+    {
+      "Reporting_Airline": "9E",
+      "name": "Endeavor",
+      "flights": 420152,
+      "delay15_rate": 0.15199999511241913,
+      "oas": 0.4994,
+      "controllable_min_per_100_flights": 591.5331
+    },
+    {
+      "Reporting_Airline": "AS",
+      "name": "Alaska",
+      "flights": 464134,
+      "delay15_rate": 0.1995999962091446,
+      "oas": 0.5044,
+      "controllable_min_per_100_flights": 509.2166
+    },
+    {
+      "Reporting_Airline": "YX",
+      "name": "Republic",
+      "flights": 587335,
+      "delay15_rate": 0.16410000622272491,
+      "oas": 0.4469,
+      "controllable_min_per_100_flights": 492.7234
+    },
+    {
+      "Reporting_Airline": "QX",
+      "name": "Horizon",
+      "flights": 87121,
+      "delay15_rate": 0.1664000004529953,
+      "oas": 0.5566,
+      "controllable_min_per_100_flights": 486.7512
+    },
+    {
+      "Reporting_Airline": "MQ",
+      "name": "Envoy",
+      "flights": 466632,
+      "delay15_rate": 0.17720000445842743,
+      "oas": 0.4557,
+      "controllable_min_per_100_flights": 482.3736
+    }
+  ],
+  "top10_airports_by_opportunity": [
+    {
+      "Origin": "SJU",
+      "flights": 60965,
+      "delay15_rate": 0.26330000162124634,
+      "oas": 0.6215,
+      "controllable_min_per_100_flights": 1340.5634
+    },
+    {
+      "Origin": "HPN",
+      "flights": 24766,
+      "delay15_rate": 0.2215999960899353,
+      "oas": 0.5834,
+      "controllable_min_per_100_flights": 1181.6381
+    },
+    {
+      "Origin": "PBI",
+      "flights": 50328,
+      "delay15_rate": 0.260699987411499,
+      "oas": 0.5398,
+      "controllable_min_per_100_flights": 1135.0968
+    },
+    {
+      "Origin": "JFK",
+      "flights": 261000,
+      "delay15_rate": 0.2467000037431717,
+      "oas": 0.6034,
+      "controllable_min_per_100_flights": 1122.1381
+    },
+    {
+      "Origin": "FLL",
+      "flights": 169530,
+      "delay15_rate": 0.2906000018119812,
+      "oas": 0.5243,
+      "controllable_min_per_100_flights": 1107.071
+    },
+    {
+      "Origin": "MCO",
+      "flights": 303105,
+      "delay15_rate": 0.28839999437332153,
+      "oas": 0.5269,
+      "controllable_min_per_100_flights": 1086.878
+    },
+    {
+      "Origin": "MIA",
+      "flights": 204815,
+      "delay15_rate": 0.26420000195503235,
+      "oas": 0.5537,
+      "controllable_min_per_100_flights": 1059.3814
+    },
+    {
+      "Origin": "EWR",
+      "flights": 257788,
+      "delay15_rate": 0.24469999969005585,
+      "oas": 0.5607,
+      "controllable_min_per_100_flights": 1011.2525
+    },
+    {
+      "Origin": "DEN",
+      "flights": 547985,
+      "delay15_rate": 0.2581000030040741,
+      "oas": 0.6222,
+      "controllable_min_per_100_flights": 986.0084
+    },
+    {
+      "Origin": "SRQ",
+      "flights": 30023,
+      "delay15_rate": 0.22939999401569366,
+      "oas": 0.5365,
+      "controllable_min_per_100_flights": 979.0061
+    }
+  ],
+  "airport_oas_range": [
+    0.4936,
+    0.7074
+  ],
+  "oas_by_risk_decile": {
+    "1": 0.7799,
+    "2": 0.7199,
+    "3": 0.6826,
+    "4": 0.6617,
+    "5": 0.6371,
+    "6": 0.6037,
+    "7": 0.5904,
+    "8": 0.57,
+    "9": 0.5612,
+    "10": 0.5242
+  }
+}

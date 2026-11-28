@@ -1,0 +1,145 @@
+{
+  "n_explained": 20000,
+  "base_value_logodds": -1.296297311782837,
+  "top5": [
+    {
+      "feature": "route_delay_rate_30d",
+      "group": "Route",
+      "mean_abs_shap": 0.19349999725818634,
+      "share_of_total": 0.07930000126361847,
+      "direction_spearman": 0.9698
+    },
+    {
+      "feature": "dep_hour_sin",
+      "group": "Temporal",
+      "mean_abs_shap": 0.18709999322891235,
+      "share_of_total": 0.07670000195503235,
+      "direction_spearman": -0.9278
+    },
+    {
+      "feature": "carrier_delay_rate_7d",
+      "group": "Airline",
+      "mean_abs_shap": 0.11800000071525574,
+      "share_of_total": 0.04830000177025795,
+      "direction_spearman": 0.8335
+    },
+    {
+      "feature": "arr_hour",
+      "group": "Temporal",
+      "mean_abs_shap": 0.11460000276565552,
+      "share_of_total": 0.04699999839067459,
+      "direction_spearman": 0.9055
+    },
+    {
+      "feature": "dep_hour",
+      "group": "Temporal",
+      "mean_abs_shap": 0.0925000011920929,
+      "share_of_total": 0.03790000081062317,
+      "direction_spearman": 0.9422
+    }
+  ],
+  "group_share": {
+    "Temporal": 0.2759999930858612,
+    "Weather": 0.2721000015735626,
+    "Airport": 0.15369999408721924,
+    "Airline": 0.1429000049829483,
+    "Route": 0.12999999523162842,
+    "Flight": 0.025299999862909317
+  },
+  "local_examples": [
+    {
+      "case": "highest_risk",
+      "carrier": "UA",
+      "route": "DEN-SBP",
+      "date": "2023-10-28",
+      "predicted_risk": 0.9013,
+      "actual_delay_min": 134.0,
+      "base_value_logodds": -1.2963,
+      "contributions": {
+        "o_wx_severity": 1.0568,
+        "o_precip_in": 0.5964,
+        "o_temp_f": 0.4617,
+        "o_ceiling_ft": 0.1597,
+        "o_rel_humidity": 0.1556,
+        "dep_hour_sin": 0.1547,
+        "o_visibility_mi": 0.153,
+        "origin_sched_deps_day": 0.1511
+      },
+      "feature_values": {
+        "origin_sched_deps_day": 739.0,
+        "o_visibility_mi": 0.25,
+        "dep_hour_sin": -0.9659258127212524,
+        "o_rel_humidity": 88.0,
+        "o_ceiling_ft": 1300.0,
+        "o_temp_f": 24.0,
+        "o_precip_in": 0.029999999329447746,
+        "o_wx_severity": 6.0
+      }
+    },
+    {
+      "case": "typical_flagged",
+      "carrier": "WN",
+      "route": "BWI-RSW",
+      "date": "2023-12-04",
+      "predicted_risk": 0.3293,
+      "actual_delay_min": 12.0,
+      "base_value_logodds": -1.2963,
+      "contributions": {
+        "carrier_sched_flights_day": 0.3526,
+        "dep_hour_sin": 0.1939,
+        "d_dewpoint_f": 0.105,
+        "carrier_delay_rate_7d": -0.1024,
+        "carrier_delay_rate_exp": 0.0935,
+        "d_rel_humidity": 0.0835,
+        "arr_hour": 0.0783,
+        "route_delay_rate_exp": 0.076
+      },
+      "feature_values": {
+        "route_delay_rate_exp": 0.27893781661987305,
+        "arr_hour": 17.0,
+        "d_rel_humidity": 85.0,
+        "carrier_delay_rate_exp": 0.23165833950042725,
+        "carrier_delay_rate_7d": 0.13853229582309723,
+        "d_dewpoint_f": 74.0,
+        "dep_hour_sin": -0.5,
+        "carrier_sched_flights_day": 4166.0
+      }
+    },
+    {
+      "case": "lowest_risk",
+      "carrier": "WN",
+      "route": "LIT-STL",
+      "date": "2023-10-09",
+      "predicted_risk": 0.0206,
+      "actual_delay_min": -13.0,
+      "base_value_logodds": -1.2963,
+      "contributions": {
+        "dep_hour_sin": -0.5305,
+        "dep_hour": -0.2603,
+        "arr_hour": -0.2348,
+        "route_delay_rate_30d": -0.2194,
+        "carrier_sched_flights_day": -0.1538,
+        "days_to_holiday": -0.123,
+        "route_delay_rate_exp": -0.1081,
+        "origin_sched_deps_hour": -0.1011
+      },
+      "feature_values": {
+        "origin_sched_deps_hour": 3.0,
+        "route_delay_rate_exp": 0.10187176614999771,
+        "days_to_holiday": 0.0,
+        "carrier_sched_flights_day": 4407.0,
+        "route_delay_rate_30d": 0.11188769340515137,
+        "arr_hour": 6.0,
+        "dep_hour": 5.0,
+        "dep_hour_sin": 0.9659258127212524
+      }
+    }
+  ],
+  "regression_top5": {
+    "carrier_sched_flights_day": 7.5269999504089355,
+    "carrier_mean_delay_exp": 5.749000072479248,
+    "origin_cancel_rate_30d": 5.208000183105469,
+    "carrier_mean_delay_7d": 2.9739999771118164,
+    "origin_sched_deps_day": 2.0209999084472656
+  }
+}

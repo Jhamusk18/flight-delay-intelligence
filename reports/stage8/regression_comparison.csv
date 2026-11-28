@@ -1,0 +1,12 @@
+task,model,mae,rmse,r2,n,fit_s,train_rows
+conditional_if_delayed,baseline_train_median,39.081,98.389,-0.0548,258383,,
+conditional_if_delayed,baseline_train_mean,49.402,96.008,-0.0043,258383,,
+conditional_if_delayed,linear_regression,47.831,94.729,0.0223,258383,4.3,259160.0
+conditional_if_delayed,random_forest,48.57,94.94,0.0179,258383,134.4,259160.0
+conditional_if_delayed,xgboost_raw,49.521,95.572,0.0048,258383,12.1,259160.0
+conditional_if_delayed,xgboost_log_target,39.054,97.036,-0.0259,258383,12.5,259160.0
+all_completed_flights,baseline_train_median,18.805,46.698,-0.0124,1724919,,
+all_completed_flights,baseline_train_mean,23.922,47.005,-0.0257,1724919,,
+all_completed_flights,linear_regression,20.981,45.853,0.0239,1724919,24.3,1200000.0
+all_completed_flights,random_forest,20.702,45.747,0.0284,1724919,174.7,300000.0
+all_completed_flights,xgboost_raw,20.833,45.749,0.0283,1724919,58.6,1200000.0

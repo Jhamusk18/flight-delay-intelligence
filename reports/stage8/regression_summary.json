@@ -1,0 +1,161 @@
+{
+  "results": [
+    {
+      "task": "conditional_if_delayed",
+      "model": "baseline_train_median",
+      "mae": 39.081,
+      "rmse": 98.389,
+      "r2": -0.0548,
+      "n": 258383,
+      "fit_s": NaN,
+      "train_rows": NaN
+    },
+    {
+      "task": "conditional_if_delayed",
+      "model": "baseline_train_mean",
+      "mae": 49.402,
+      "rmse": 96.008,
+      "r2": -0.0043,
+      "n": 258383,
+      "fit_s": NaN,
+      "train_rows": NaN
+    },
+    {
+      "task": "conditional_if_delayed",
+      "model": "linear_regression",
+      "mae": 47.831,
+      "rmse": 94.729,
+      "r2": 0.0223,
+      "n": 258383,
+      "fit_s": 4.3,
+      "train_rows": 259160.0
+    },
+    {
+      "task": "conditional_if_delayed",
+      "model": "random_forest",
+      "mae": 48.57,
+      "rmse": 94.94,
+      "r2": 0.0179,
+      "n": 258383,
+      "fit_s": 134.4,
+      "train_rows": 259160.0
+    },
+    {
+      "task": "conditional_if_delayed",
+      "model": "xgboost_raw",
+      "mae": 49.521,
+      "rmse": 95.572,
+      "r2": 0.0048,
+      "n": 258383,
+      "fit_s": 12.1,
+      "train_rows": 259160.0
+    },
+    {
+      "task": "conditional_if_delayed",
+      "model": "xgboost_log_target",
+      "mae": 39.054,
+      "rmse": 97.036,
+      "r2": -0.0259,
+      "n": 258383,
+      "fit_s": 12.5,
+      "train_rows": 259160.0
+    },
+    {
+      "task": "all_completed_flights",
+      "model": "baseline_train_median",
+      "mae": 18.805,
+      "rmse": 46.698,
+      "r2": -0.0124,
+      "n": 1724919,
+      "fit_s": NaN,
+      "train_rows": NaN
+    },
+    {
+      "task": "all_completed_flights",
+      "model": "baseline_train_mean",
+      "mae": 23.922,
+      "rmse": 47.005,
+      "r2": -0.0257,
+      "n": 1724919,
+      "fit_s": NaN,
+      "train_rows": NaN
+    },
+    {
+      "task": "all_completed_flights",
+      "model": "linear_regression",
+      "mae": 20.981,
+      "rmse": 45.853,
+      "r2": 0.0239,
+      "n": 1724919,
+      "fit_s": 24.3,
+      "train_rows": 1200000.0
+    },
+    {
+      "task": "all_completed_flights",
+      "model": "random_forest",
+      "mae": 20.702,
+      "rmse": 45.747,
+      "r2": 0.0284,
+      "n": 1724919,
+      "fit_s": 174.7,
+      "train_rows": 300000.0
+    },
+    {
+      "task": "all_completed_flights",
+      "model": "xgboost_raw",
+      "mae": 20.833,
+      "rmse": 45.749,
+      "r2": 0.0283,
+      "n": 1724919,
+      "fit_s": 58.6,
+      "train_rows": 1200000.0
+    }
+  ],
+  "best_conditional_model": "xgboost_log_target",
+  "conditional_test_flights": 258383,
+  "all_flights_test": 1724919,
+  "conditional_error_by_band": [
+    {
+      "band": "15-29",
+      "flights": 109087,
+      "mean_actual": 20.92,
+      "mean_predicted": 41.22999954223633,
+      "mae": 20.31
+    },
+    {
+      "band": "30-59",
+      "flights": 78203,
+      "mean_actual": 41.55,
+      "mean_predicted": 42.099998474121094,
+      "mae": 8.26
+    },
+    {
+      "band": "60-119",
+      "flights": 44411,
+      "mean_actual": 82.72,
+      "mean_predicted": 43.22999954223633,
+      "mae": 39.5
+    },
+    {
+      "band": "120-239",
+      "flights": 19038,
+      "mean_actual": 161.92,
+      "mean_predicted": 44.099998474121094,
+      "mae": 117.82
+    },
+    {
+      "band": "240-599",
+      "flights": 5985,
+      "mean_actual": 344.25,
+      "mean_predicted": 45.40999984741211,
+      "mae": 298.84
+    },
+    {
+      "band": "600+",
+      "flights": 1659,
+      "mean_actual": 916.81,
+      "mean_predicted": 46.54999923706055,
+      "mae": 870.27
+    }
+  ]
+}

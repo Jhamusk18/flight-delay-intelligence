@@ -1,0 +1,18 @@
+{
+  "flights_total": 13573823,
+  "flights_completed": 13272341,
+  "delay15_rate": 0.2082,
+  "cancel_rate": 0.0198,
+  "mean_delay_if_delayed": 68.14,
+  "median_delay_if_delayed": 40.0,
+  "overall_oas": 0.5751,
+  "test_pr_auc": 0.2923,
+  "test_roc_auc": 0.6867,
+  "test_recall": 0.3913,
+  "test_precision": 0.2964,
+  "test_positive_rate": 0.1498,
+  "reg_conditional_model": "xgboost_log_target",
+  "reg_conditional_mae": 39.054,
+  "reg_conditional_rmse": 97.036,
+  "reg_conditional_r2": -0.0259
+}
