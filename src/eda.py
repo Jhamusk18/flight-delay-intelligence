@@ -21,7 +21,7 @@ COLS = ["FlightDate", "Reporting_Airline", "Origin", "Dest", "CRSDepTime", "stat
 CARRIER_NAMES = {"WN": "Southwest", "DL": "Delta", "AA": "American", "OO": "SkyWest", "UA": "United",
                  "YX": "Republic", "MQ": "Envoy", "B6": "JetBlue", "9E": "Endeavor", "AS": "Alaska",
                  "OH": "PSA", "NK": "Spirit", "F9": "Frontier", "G4": "Allegiant", "HA": "Hawaiian",
-                 "QX": "Horizon", "G7": "GoJet"}
+                 "QX": "Horizon", "YV": "Mesa", "G7": "GoJet"}
 
 
 def load() -> pd.DataFrame:

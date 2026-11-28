@@ -203,9 +203,9 @@ reg("dest_sched_arrs_hour", "Airport", "flights scheduled to arrive at the desti
 reg("origin_sched_deps_day", "Airport", "flights scheduled to depart the origin that day", "timetable")
 reg("carrier_sched_flights_day", "Airline", "carrier's scheduled flights that day (network load)", "timetable")
 reg("turn_buffer_min", "Aircraft", "minutes between previous leg's scheduled arrival and this scheduled departure (same tail)",
-    "timetable; assumes tail assignment is known at t_pred")
-reg("tail_leg_of_day", "Aircraft", "this aircraft's leg number of the (UTC) day", "timetable")
-reg("first_leg_of_day", "Aircraft", "1 if the aircraft's first leg of the day", "timetable")
+    "timetable + recorded tail number - EXCLUDED from headline models (tail swaps recorded after the fact; Stage 7 audit)")
+reg("tail_leg_of_day", "Aircraft", "this aircraft's leg number of the (UTC) day", "timetable + recorded tail number - EXCLUDED from headline models (tail swaps recorded after the fact; Stage 7 audit)")
+reg("first_leg_of_day", "Aircraft", "1 if the aircraft's first leg of the day", "timetable + recorded tail number - EXCLUDED from headline models (tail swaps recorded after the fact; Stage 7 audit)")
 
 
 # ============================================================ calendar / flight

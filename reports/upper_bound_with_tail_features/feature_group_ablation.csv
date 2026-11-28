@@ -1,0 +1,5 @@
+feature_set,n_features,val_pr_auc,test_pr_auc,test_roc_auc
+A_calendar_flight_only,17,0.3612,0.1935,0.5906
+B_+history,38,0.415,0.2355,0.6425
+C_+history+schedule,45,0.4805,0.3308,0.6813
+D_all_93_(+weather),93,0.5146,0.3733,0.7196

@@ -29,9 +29,9 @@
 | `dest_sched_arrs_hour` | Airport | flights scheduled to arrive at the destination in the same UTC hour | timetable |
 | `origin_sched_deps_day` | Airport | flights scheduled to depart the origin that day | timetable |
 | `carrier_sched_flights_day` | Airline | carrier's scheduled flights that day (network load) | timetable |
-| `turn_buffer_min` | Aircraft | minutes between previous leg's scheduled arrival and this scheduled departure (same tail) | timetable; assumes tail assignment is known at t_pred |
-| `tail_leg_of_day` | Aircraft | this aircraft's leg number of the (UTC) day | timetable |
-| `first_leg_of_day` | Aircraft | 1 if the aircraft's first leg of the day | timetable |
+| `turn_buffer_min` | Aircraft | minutes between previous leg's scheduled arrival and this scheduled departure (same tail) | timetable + recorded tail number - EXCLUDED from headline models (tail swaps recorded after the fact; Stage 7 audit) |
+| `tail_leg_of_day` | Aircraft | this aircraft's leg number of the (UTC) day | timetable + recorded tail number - EXCLUDED from headline models (tail swaps recorded after the fact; Stage 7 audit) |
+| `first_leg_of_day` | Aircraft | 1 if the aircraft's first leg of the day | timetable + recorded tail number - EXCLUDED from headline models (tail swaps recorded after the fact; Stage 7 audit) |
 | `month` | Temporal | month 1-12 | deterministic from schedule |
 | `quarter` | Temporal | quarter 1-4 | deterministic from schedule |
 | `day_of_week` | Temporal | 0=Mon..6=Sun | deterministic from schedule |

@@ -36,7 +36,7 @@ predicted on UTC day D may use only flights whose `outcome_known_utc` is on a da
 | Airline | 7 | carrier delay rate & mean delay over 7 d / 30 d / expanding; carrier flights scheduled that day | lagged outcomes / timetable |
 | Airport | 13 | origin & dest delay rate 7 d / 30 d, mean delay, cancel rate, historical taxi-out/in, scheduled movements per hour/day | lagged outcomes / timetable |
 | Route | 5 | route delay rate & mean delay 30 d / expanding, route flights 30 d | lagged outcomes |
-| Aircraft | 3 | scheduled turn buffer from previous leg, leg number of day, first leg | timetable (assumes tail assignment known at t_pred) |
+| Aircraft | 3 | scheduled turn buffer from previous leg, leg number of day, first leg | timetable + **recorded** tail number — **failed the Stage 7 leakage audit; excluded from headline models** |
 | Weather | 48 | origin & dest temperature, visibility, wind, gust, precipitation, pressure, ceiling, present-weather flags, wind sin/cos, IFR/LIFR, heuristic severity index | as-of join at t_pred |
 
 Implementation notes
@@ -61,6 +61,16 @@ Implementation notes
 * Weather features are individually weak (best 0.56) because severe weather is rare. Their value has to be judged
   in multivariate models and in severe-weather subgroups, not by univariate AUC.
 * Only three features have > 1 % missing: `turn_buffer_min` (3.2 %; first leg / no tail), `o_precip_in`, `d_precip_in`.
+
+### Leakage audit finding (added after Stage 7)
+The perturbation tests verify that no *outcome* reaches a feature. They cannot detect leakage through
+*recorded assignments*. BTS stores the tail number that actually flew, so aircraft swaps made in response to
+disruptions are baked into the rotation features: 0.6–0.8 % of flights have a physically impossible negative
+scheduled turn buffer, and 83–89 % of those flights were delayed (vs ~21 % overall). Whether the assignment
+was known 2 h before departure cannot be verified from BTS, so `turn_buffer_min`, `tail_leg_of_day` and
+`first_leg_of_day` are excluded from every headline model (90 features remain) and reported only as a
+labelled upper bound. `tests/test_leakage.py::test_headline_models_exclude_unverifiable_tail_features`
+enforces this.
 
 ### Splits and temporal drift
 | Split | Period | Completed flights | Delay-15 rate |

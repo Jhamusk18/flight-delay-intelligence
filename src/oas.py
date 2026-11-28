@@ -64,13 +64,20 @@ def main():
     df = pd.concat((pd.read_parquet(f, columns=cols + ["status"]) for f in
                     sorted(glob.glob(str(ROOT / "data/processed/flights_clean/part_*.parquet")))), ignore_index=True)
     df = df[df.status == "completed"].drop(columns="status")
+    # Delayed flights must carry cause minutes; drop the (counted) few that do not.
+    no_cause = (df.y_delay15 == 1) & df[CAUSES].isna().any(axis=1)
+    n_no_cause = int(no_cause.sum())
+    df = df[~no_cause]
     df["route"] = df.Origin.astype(str) + "-" + df.Dest.astype(str)
     df["month"] = df.FlightDate.dt.to_period("M").astype(str)
     w = np.array(SCENARIOS["primary"])
     d = df[df.y_delay15 == 1]
     m = d[CAUSES].to_numpy("float64")
-    flight_oas = (m * w).sum(1) / m.sum(1)
+    tot = m.sum(1)
+    flight_oas = (m * w).sum(1)[tot > 0] / tot[tot > 0]      # flights whose causes sum to 0 have no defined OAS
     summary = {"definition_weights": dict(zip(CAUSES, w.tolist())), "delayed_flights": int(len(d)),
+               "delayed_flights_dropped_missing_causes": n_no_cause,
+               "delayed_flights_zero_cause_minutes": int((tot == 0).sum()),
                "overall_oas_minutes_weighted": round(float((m * w).sum() / m.sum()), 4),
                "flight_oas_mean": round(float(flight_oas.mean()), 4),
                "flight_oas_quantiles": {q: round(float(np.quantile(flight_oas, q)), 3) for q in (0.1, 0.25, 0.5, 0.75, 0.9)},
@@ -106,7 +113,7 @@ def main():
     te = pd.read_parquet(MODEL_DIR / "test.parquet", columns=["post_" + c for c in CAUSES])
     te.columns = CAUSES
     j = pd.concat([pred, te], axis=1)
-    j = j[j.y_delay15 == 1].copy()
+    j = j[(j.y_delay15 == 1) & j[CAUSES].notna().all(axis=1)].copy()
     j["risk_decile"] = pd.qcut(pred.p_delay, 10, labels=False).loc[j.index] + 1
     dec = j.groupby("risk_decile").apply(lambda g: pd.Series({
         "delayed_flights": len(g), "oas": (g[CAUSES].to_numpy() * w).sum() / g[CAUSES].to_numpy().sum(),

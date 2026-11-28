@@ -32,7 +32,7 @@ from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import StandardScaler
 
 import viz
-from common import FIG, MODEL_DIR, REPORTS, SEED, load_split, save_json
+from common import final_features, FIG, MODEL_DIR, REPORTS, SEED, load_split, save_json
 
 OUT = REPORTS / "stage6"
 CLUSTER_FEATURES = ["origin_delay_rate_7d", "dest_delay_rate_7d", "carrier_delay_rate_7d", "route_delay_rate_30d",
@@ -141,7 +141,7 @@ def main():
     print(prof.drop(columns="top_carriers").round(3).T.to_string())
 
     # ---------------- supervised comparison on validation
-    sel = json.loads((REPORTS / "stage5" / "selected_features.json").read_text())["features"]
+    sel = final_features()
     ytr, yva = tr.y_delay15.astype(int), va.y_delay15.astype(int)
     res, ids = {}, sorted(tr.cluster.unique())
 

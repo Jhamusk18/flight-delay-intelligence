@@ -39,6 +39,9 @@ large but rare, which univariate tests under-weight.
 Positive rate on validation = 0.230 (a random model's PR-AUC).
 
 **Decision (rule fixed in advance: smallest subset within 0.002 PR-AUC of the best): keep all 93 features.**
+*Post-hoc correction:* the Stage 7 leakage audit later removed the 3 tail-rotation features, so all headline
+models use the remaining **90** features. The Stage 5 comparison above was run with them included; the
+segmentation comparison below was re-run without them.
 Feature selection did **not** improve performance here. It does buy efficiency: the 13-feature SFS subset keeps
 95 % of the PR-AUC at 38 % of the training time, which would matter for a latency- or cost-constrained deployment.
 Univariate filters (ANOVA, MI) were clearly the weakest selectors for this problem.

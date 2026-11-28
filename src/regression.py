@@ -26,7 +26,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 import viz
-from common import ARTIFACTS, FIG, REPORTS, SEED, load_split, reg_metrics, save_json
+from common import final_features, ARTIFACTS, FIG, REPORTS, SEED, load_split, reg_metrics, save_json
 
 OUT = REPORTS / "stage8"
 XGB = dict(n_estimators=3000, max_depth=8, learning_rate=0.05, subsample=0.8, colsample_bytree=0.8, min_child_weight=50,
@@ -68,7 +68,7 @@ def run(task, tr, va, te, sel, y_col="y_arr_delay"):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     viz.setup()
-    sel = json.loads((REPORTS / "stage5/selected_features.json").read_text())["features"]
+    sel = final_features()
     tr, va, te = load_split("train"), load_split("val"), load_split("test")
     d = lambda df: df[df.y_arr_delay >= 15]
     r1, p1, y1 = run("conditional_if_delayed", d(tr), d(va), d(te), sel)

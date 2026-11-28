@@ -20,7 +20,7 @@ import xgboost as xgb
 from scipy.stats import spearmanr
 
 import viz
-from common import ARTIFACTS, FIG, GROUP_OF, REPORTS, SEED, load_split, save_json
+from common import final_features, ARTIFACTS, FIG, GROUP_OF, REPORTS, SEED, load_split, save_json
 
 OUT = REPORTS / "stage9"
 UP, DOWN = "#ec4647", "#257de0"   # diverging poles: raises risk / lowers risk
@@ -29,7 +29,7 @@ UP, DOWN = "#ec4647", "#257de0"   # diverging poles: raises risk / lowers risk
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     viz.setup()
-    sel = json.loads((REPORTS / "stage5/selected_features.json").read_text())["features"]
+    sel = final_features()
     m = xgb.XGBClassifier(); m.load_model(ARTIFACTS / "xgb_classifier.json")
     te = load_split("test")
     s = te.sample(20_000, random_state=SEED).reset_index(drop=True)

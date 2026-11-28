@@ -97,3 +97,14 @@ def test_weather_observation_not_after_prediction_time():
         pytest.skip("run Stage 4 first")
     f = pd.read_parquet(p, columns=["o_obs_age_min", "d_obs_age_min"])
     assert (f.o_obs_age_min.dropna() >= 0).all() and (f.d_obs_age_min.dropna() >= 0).all()
+
+
+def test_headline_models_exclude_unverifiable_tail_features():
+    """Tail numbers in BTS are recorded after the fact (aircraft swaps), so rotation features
+    built from them may encode day-of decisions made after t_pred. They must stay out of the
+    headline models (they are evaluated only as a labelled upper bound)."""
+    import common
+    if not (common.REPORTS / "stage5" / "selected_features.json").exists():
+        pytest.skip("run Stage 5 first")
+    assert not set(common.final_features()) & set(common.TAIL_FEATURES)
+    assert set(common.TAIL_FEATURES) == {"turn_buffer_min", "tail_leg_of_day", "first_leg_of_day"}

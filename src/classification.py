@@ -36,7 +36,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 import viz
-from common import (ALL_FEATURES, ARTIFACTS, CALENDAR_FEATURES, FIG, HIST_FEATURES, MODEL_DIR, REPORTS,
+from common import (ALL_FEATURES, CONGESTION_FEATURES, TAIL_FEATURES, final_features, ARTIFACTS, CALENDAR_FEATURES, FIG, HIST_FEATURES, MODEL_DIR, REPORTS,
                     SCHEDULE_FEATURES, SEED, WEATHER_FEATURES, best_f1_threshold, clf_metrics, load_split, save_json)
 
 OUT = REPORTS / "stage7"
@@ -54,7 +54,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     ARTIFACTS.mkdir(exist_ok=True)
     viz.setup()
-    sel = json.loads((REPORTS / "stage5/selected_features.json").read_text())["features"]
+    sel = final_features()
     seg = json.loads((REPORTS / "stage6/segmentation_summary.json").read_text())
     tr, va, te = load_split("train"), load_split("val"), load_split("test")
     ytr, yva, yte = (d.y_delay15.astype(int).to_numpy() for d in (tr, va, te))
@@ -128,9 +128,9 @@ def main():
     # ---------------- ablation: baseline vs engineered feature groups (XGB, chosen params)
     groups = {"A_calendar_flight_only": CALENDAR_FEATURES,
               "B_+history": CALENDAR_FEATURES + HIST_FEATURES,
-              "C_+history+schedule": CALENDAR_FEATURES + HIST_FEATURES + SCHEDULE_FEATURES,
-              "D_all_93_(+weather)": ALL_FEATURES,
-              **({"E_selected_subset": sel} if set(sel) != set(ALL_FEATURES) else {})}
+              "C_+history+congestion": CALENDAR_FEATURES + HIST_FEATURES + CONGESTION_FEATURES,
+              "D_+weather_(final_90)": sel,
+              "E_+tail_rotation_(93,_upper_bound,_not_leakage_safe)": sel + TAIL_FEATURES}
     abl = []
     for name, feats in groups.items():
         m = fit_xgb(tr[feats], ytr, va[feats], yva, int(g.max_depth), float(g.learning_rate))

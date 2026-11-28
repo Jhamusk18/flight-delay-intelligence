@@ -27,9 +27,22 @@ HIST_FEATURES = [f.name for f in FEATURES if f.basis.startswith("outcomes known"
 WEATHER_FEATURES = [f.name for f in FEATURES if f.group == "Weather"]
 SCHEDULE_FEATURES = [f.name for f in FEATURES if f.basis.startswith("timetable")]
 CALENDAR_FEATURES = [f.name for f in FEATURES if f.basis == "deterministic from schedule"]
+# Aircraft-rotation features are built from the tail number BTS records AFTER the flight. Aircraft
+# swaps made in response to disruption (often on the day) are therefore baked in: 0.6-0.8 % of
+# flights have a physically impossible negative turn buffer and 83-89 % of those are delayed.
+# Because the assignment time cannot be verified, they are excluded from all headline models and
+# evaluated only as a labelled upper bound ("if tail assignment is known 2 h ahead").
+TAIL_FEATURES = [f.name for f in FEATURES if f.group == "Aircraft"]
+CONGESTION_FEATURES = [f for f in SCHEDULE_FEATURES if f not in TAIL_FEATURES]
 CAUSES = ["post_CarrierDelay", "post_WeatherDelay", "post_NASDelay", "post_SecurityDelay", "post_LateAircraftDelay"]
 META = ["FlightDate", "Reporting_Airline", "Origin", "Dest", "sched_dep_utc", "split", "status",
         "y_delay15", "y_arr_delay", "extreme_delay_flag"] + CAUSES
+
+
+def final_features() -> list[str]:
+    """Stage-5 choice minus the unverifiable tail-assignment features (leakage audit, Stage 7)."""
+    sel = json.loads((REPORTS / "stage5" / "selected_features.json").read_text())["features"]
+    return [f for f in sel if f not in TAIL_FEATURES]
 
 
 def load_split(name: str) -> pd.DataFrame:
