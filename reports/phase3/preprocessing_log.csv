@@ -1,0 +1,13 @@
+step,detail,rows_before,rows_after,rows_affected
+1_load,"68 columns kept, float64->float32",13577024,13577024,0
+2_anomalies,completed-without-arrival | CRSElapsed<=0 | elapsed != air+taxi,13577024,13577014,10
+3_no_timestamp,origin without station/time zone (XWA),13577014,13573823,3191
+4_targets,model rows = completed flights; targets NaN for cancelled/diverted,13573823,13573823,301482
+5_timestamps,sched_arr_utc and outcome_known_utc built,13573823,13573823,0
+6_weather,o_: unlimited ceiling encoded,13573823,13573823,7093703
+6_weather,o_: no-gust filled with sustained wind,13573823,13573823,11527226
+6_weather,o_: no observation matched (left NaN),13573823,13573823,4097
+6_weather,d_: unlimited ceiling encoded,13573823,13573823,7120348
+6_weather,d_: no-gust filled with sustained wind,13573823,13573823,11536913
+6_weather,d_: no observation matched (left NaN),13573823,13573823,6233
+7_outliers,"ArrDelay >= 600 min flagged, retained",13573823,13573823,18851

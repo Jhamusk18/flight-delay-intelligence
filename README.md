@@ -7,7 +7,7 @@ integrated with NOAA hourly weather. It answers three questions:
 2. How many minutes of arrival delay should we expect? (regression)
 3. Which factors drive delay, and which are plausibly airline-controllable? (SHAP + Operational Actionability Score)
 
-> Status: **Phase 1 complete** — 13,577,024 flights merged with origin + destination weather (99.9 % matched). See `docs/phase1_data_feasibility.md`. No modelling yet.
+> Status: **Stages 1, 3, 4 complete** — data integrated (13.58 M flights, 99.9 % weather match), preprocessed, and 93 leakage-safe features built and tested. Modelling not started.
 > Every number in `docs/` and `reports/` is produced by the scripts here; nothing is hand-entered.
 
 ## Reproduce Phase 1
@@ -20,6 +20,15 @@ python src/validate_station_map.py                         # route-distance chec
 python src/inspect_bts.py                                  # BTS audit -> reports/phase1
 cd src && python build_weather_table.py && cd ..           # parse LCD -> UTC hourly table + audit
 python src/merge_flights_weather.py                        # flights + origin/dest weather
+```
+
+Then Stages 3–4:
+
+```bash
+python src/preprocess.py        # Stage 3 -> data/processed/flights_clean/
+python src/features.py          # Stage 4 -> data/processed/features/ + docs/feature_dictionary.md
+pytest -q tests/test_leakage.py # leakage verification
+python src/feature_report.py    # sanity report -> reports/phase4/
 ```
 
 Add `--csv` to the merge step to also export `data/processed/flight_delay_weather_2022_2023.csv`.
@@ -35,8 +44,14 @@ Add `--csv` to the merge step to also export `data/processed/flight_delay_weathe
 | `src/build_weather_table.py` | One UTC hourly weather table + per-station audit |
 | `src/inspect_bts.py` | BTS schema & quality audit |
 | `src/merge_flights_weather.py` | DST-aware timestamps, as-of weather join at prediction time |
+| `src/preprocess.py` | Stage 3: 7 documented cleaning steps, logged row counts |
+| `src/features.py` | Stage 4: 93 leakage-safe features (temporal, airline, airport, route, aircraft, weather) |
+| `tests/test_leakage.py` | Perturbation tests proving no future outcome reaches a feature |
+| `src/feature_report.py` | Missingness, univariate AUC, split sizes / drift |
 | `config/project.yaml` | Shared choices (targets, horizon, split) |
 | `docs/phase1_data_feasibility.md` | Phase 1 findings and decisions |
+| `docs/stage3_4_preprocessing_features.md` | Preprocessing and feature-engineering decisions and results |
+| `docs/feature_dictionary.md` | Every feature with its leakage basis |
 
 ## Data sources
 
