@@ -39,18 +39,18 @@
   "comparison": [
     {
       "model": "A_baseline",
-      "val_pr_auc": 0.5107,
-      "val_roc_auc": 0.7481
+      "val_pr_auc": 0.4531,
+      "val_roc_auc": 0.7233
     },
     {
       "model": "B_plus_cluster_onehot",
-      "val_pr_auc": 0.5096,
-      "val_roc_auc": 0.7477
+      "val_pr_auc": 0.4496,
+      "val_roc_auc": 0.7228
     },
     {
       "model": "C_cluster_specific",
-      "val_pr_auc": 0.5026,
-      "val_roc_auc": 0.7438
+      "val_pr_auc": 0.446,
+      "val_roc_auc": 0.7196
     }
   ]
 }

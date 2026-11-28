@@ -77,13 +77,15 @@ Honest reading: DBSCAN mostly separates flights along weather-severity levels (p
 integer severity index); its most useful output is the **noise set**, which isolates compound-disruption days
 with more than twice the normal delay rate.
 
-**Does segmentation help prediction?** (validation, all 93 features)
+**Does segmentation help prediction?** (validation, final 90 leakage-safe features)
 
 | Model | Val PR-AUC | Val ROC-AUC |
 |---|---:|---:|
-| A. Baseline XGBoost | **0.5107** | **0.7481** |
-| B. + regime one-hot | 0.5096 | 0.7477 |
-| C. Regime-specific XGBoost (5 models) | 0.5026 | 0.7438 |
+| A. Baseline XGBoost | **0.4531** | **0.7233** |
+| B. + regime one-hot | 0.4496 | 0.7228 |
+| C. Regime-specific XGBoost (5 models) | 0.4460 | 0.7196 |
+
+(The same ranking held with the 93-feature set before the leakage audit: 0.5107 / 0.5096 / 0.5026.)
 
 No. The gradient-boosted trees already split on the same weather and history features, so regime labels add no
 information, and splitting the data for regime-specific models loses statistical strength. **The DBSCAN-enhanced
