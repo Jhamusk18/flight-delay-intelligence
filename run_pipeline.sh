@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Reproduce the full project end to end. Stages 1-4 download and build data (~1 h);
-# stages 5-11 train, evaluate, explain and build the analytics layer (~2-3 h on 4 CPUs).
+# stages 5-12 train, evaluate, explain, build the analytics layer and the slide deck (~2-3 h on 4 CPUs).
 set -euo pipefail
 cd "$(dirname "$0")"
 python src/download_bts.py --start 2022-01 --end 2023-12
@@ -23,3 +23,6 @@ python regression.py
 python explain.py
 python oas.py
 python analytics.py
+python deck_data.py
+python deck_text.py
+cd ../deck && npm install --silent && node build_deck.js

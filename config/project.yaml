@@ -2,11 +2,16 @@
 period: {start: "2022-01", end: "2023-12"}
 targets:
   classification: "ArrDel15"        # arrival delay >= 15 min (BTS definition)
-  regression: "ArrDelay"            # minutes; scope decided in Phase 3
+  regression: "ArrDelay"            # minutes; reported for delayed flights and for all completed flights
 prediction:
   horizon_hours: 2                  # predictions are made at sched_dep - 2h
   weather_tolerance_hours: 3        # max age of an as-of weather observation
-split:                              # chronological (proposed; finalised in Phase 3)
+split:                              # chronological; Jan 2022 is a feature burn-in, excluded from training
   train: ["2022-01-01", "2023-06-30"]
   validation: ["2023-07-01", "2023-09-30"]
   test: ["2023-10-01", "2023-12-31"]
+modelling:
+  train_sample: 1200000             # random sample of the 9.3 M training flights (compute)
+  val_sample: 600000
+  test: full                        # all 1,724,919 completed test flights
+  features: 90                      # 93 candidates minus 3 tail-rotation features (leakage audit)

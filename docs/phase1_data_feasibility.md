@@ -101,3 +101,7 @@ rare (~1 % of flights each), so their effect must be read through PR-AUC and sub
    (no arrival exists) but kept for descriptive analytics and for historical disruption-rate features.
 4. **Chronological split** (in `config/project.yaml`): train 2022-01 → 2023-06, validation 2023-07 → 09,
    test 2023-10 → 12.
+
+**Decisions taken (later stages):** all four proposals above were adopted: history on all flights with model
+training on a 1.2 M-flight sample, a 2 h horizon, cancelled/diverted flights excluded from targets, and the
+chronological split. See `docs/final_report.md`.
