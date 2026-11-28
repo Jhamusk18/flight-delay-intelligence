@@ -1,0 +1,7 @@
+{
+  "name": "flight-delay-deck",
+  "private": true,
+  "description": "Builds the revised Flight Delay presentation from deck_data.json",
+  "scripts": { "build": "node build_deck.js" },
+  "dependencies": { "pptxgenjs": "3.12.0" }
+}

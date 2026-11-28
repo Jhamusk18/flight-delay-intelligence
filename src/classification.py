@@ -91,11 +91,12 @@ def main():
     del rf
 
     # 4 XGBoost: small grid on validation
-    grid = []
+    grid, models = [], {}
     for depth in (6, 8, 10):
         for lr_ in (0.05, 0.1):
             t = time.perf_counter()
             m = fit_xgb(tr[sel], ytr, va[sel], yva, depth, lr_)
+            models[(depth, lr_)] = m
             grid.append({"max_depth": depth, "learning_rate": lr_, "best_iteration": m.best_iteration,
                          "val_pr_auc": round(average_precision_score(yva, m.predict_proba(va[sel])[:, 1]), 4),
                          "fit_s": round(time.perf_counter() - t, 1)})
@@ -103,9 +104,9 @@ def main():
     grid = pd.DataFrame(grid).sort_values("val_pr_auc", ascending=False)
     grid.to_csv(OUT / "xgb_grid.csv", index=False)
     g = grid.iloc[0]
-    t = time.perf_counter()
-    best = fit_xgb(tr[sel], ytr, va[sel], yva, int(g.max_depth), float(g.learning_rate))
-    timing["xgb"] = round(time.perf_counter() - t, 1)
+    best = models[(int(g.max_depth), float(g.learning_rate))]
+    del models
+    timing["xgb"] = float(g.fit_s)
     p_val_x, p_te_x = best.predict_proba(va[sel])[:, 1], best.predict_proba(te[sel])[:, 1]
     evaluate("xgboost", p_val_x, p_te_x, {"fit_s": timing["xgb"], "train_rows": len(tr),
                                           "train_pr_auc": round(average_precision_score(ytr, best.predict_proba(tr[sel])[:, 1]), 4)})
@@ -129,7 +130,7 @@ def main():
               "B_+history": CALENDAR_FEATURES + HIST_FEATURES,
               "C_+history+schedule": CALENDAR_FEATURES + HIST_FEATURES + SCHEDULE_FEATURES,
               "D_all_93_(+weather)": ALL_FEATURES,
-              "E_selected_subset": sel}
+              **({"E_selected_subset": sel} if set(sel) != set(ALL_FEATURES) else {})}
     abl = []
     for name, feats in groups.items():
         m = fit_xgb(tr[feats], ytr, va[feats], yva, int(g.max_depth), float(g.learning_rate))
